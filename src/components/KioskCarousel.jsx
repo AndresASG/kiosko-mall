@@ -12,14 +12,14 @@ const navItems = [
 ];
 
 const featureTiles = [
-  { key: 'Actividades', title: 'Actividades', subtitle: 'Go Kart, Salta y Plaza', image: '/activity-gokart.png' },
+  { key: 'Actividades', title: 'Actividades', subtitle: 'Go Park, Salta y Plaza', image: '/activity-gokart.png' },
   { key: 'Tiendas', title: 'Tiendas', subtitle: 'Moda, tecnología y más', image: '/kiosk-mall-hero.png' },
   { key: 'Comida', title: 'Plaza Wynwood', subtitle: 'Gastronomía y encuentros', image: '/activity-plaza.png' },
   { key: 'Eventos', title: 'Eventos', subtitle: 'Planes para disfrutar', image: '/activity-salta.png' },
 ];
 
 const activities = [
-  { title: 'Go Kart', eyebrow: 'Adrenalina sobre ruedas', description: 'Siente la velocidad y reta a tu grupo en la pista.', image: '/activity-gokart.png', icon: '🏁', action: 'Ver experiencia' },
+  { title: 'Go Park', eyebrow: 'Adrenalina sobre ruedas', description: 'Siente la velocidad y reta a tu grupo en la pista.', image: '/activity-gokart.png', icon: '🏁', action: 'Ver experiencia' },
   { title: 'Salta', eyebrow: 'Diversión en movimiento', description: 'Trampolines, saltos y energía para toda la familia.', image: '/activity-salta.png', icon: '⚡', action: 'Conocer Salta' },
   { title: 'Plaza Wynwood', eyebrow: 'Encuentros y sabores', description: 'Restaurantes, eventos y un ambiente para compartir.', image: '/activity-plaza.png', icon: '✦', action: 'Explorar la plaza' },
 ];
