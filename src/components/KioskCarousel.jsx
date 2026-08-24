@@ -2,140 +2,107 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { events, restaurants, stores } from '../data/kioskData';
 
-const categories = [
-  { name: 'Eventos', icon: '✦', description: 'Qué está pasando hoy', tone: 'from-violet-500 to-indigo-600' },
-  { name: 'Comida', icon: '🍽', description: 'Sabores para cada momento', tone: 'from-orange-400 to-rose-500' },
-  { name: 'Tiendas', icon: '⌘', description: 'Moda, hogar y mucho más', tone: 'from-sky-400 to-cyan-600' },
+const navItems = [
+  { key: 'Inicio', icon: '⌂', label: 'Inicio' },
+  { key: 'Actividades', icon: '⚡', label: 'Actividades' },
+  { key: 'Tiendas', icon: '♧', label: 'Tiendas' },
+  { key: 'Comida', icon: '☕', label: 'Comida' },
+  { key: 'Eventos', icon: '☆', label: 'Eventos' },
+  { key: 'Ofertas', icon: '%', label: 'Ofertas' },
 ];
 
-const slides = [
-  { category: 'Evento destacado', title: 'Noches de verano', description: 'Música en vivo, experiencias para toda la familia y sorpresas cada viernes.', action: 'Ver agenda', target: 'Eventos', accent: 'from-violet-600 via-fuchsia-500 to-pink-500', art: '♫' },
-  { category: 'Sabores', title: 'Ruta gastronómica', description: 'Conoce nuestros restaurantes y escanea un QR para abrir cada menú.', action: 'Explorar restaurantes', target: 'Comida', accent: 'from-orange-500 via-rose-500 to-pink-600', art: '✦' },
-  { category: 'Oferta de la semana', title: 'Hasta 30% de descuento', description: 'Descubre las marcas participantes y aprovecha beneficios exclusivos.', action: 'Ver ofertas', target: 'Tiendas', accent: 'from-emerald-500 via-teal-500 to-cyan-600', art: '%' },
+const featureTiles = [
+  { key: 'Actividades', title: 'Actividades', subtitle: 'Go Kart, Salta y Plaza', image: '/activity-gokart.png' },
+  { key: 'Tiendas', title: 'Tiendas', subtitle: 'Moda, tecnología y más', image: '/kiosk-mall-hero.png' },
+  { key: 'Comida', title: 'Plaza Wynwood', subtitle: 'Gastronomía y encuentros', image: '/activity-plaza.png' },
+  { key: 'Eventos', title: 'Eventos', subtitle: 'Planes para disfrutar', image: '/activity-salta.png' },
+];
+
+const activities = [
+  { title: 'Go Kart', eyebrow: 'Adrenalina sobre ruedas', description: 'Siente la velocidad y reta a tu grupo en la pista.', image: '/activity-gokart.png', icon: '🏁', action: 'Ver experiencia' },
+  { title: 'Salta', eyebrow: 'Diversión en movimiento', description: 'Trampolines, saltos y energía para toda la familia.', image: '/activity-salta.png', icon: '⚡', action: 'Conocer Salta' },
+  { title: 'Plaza Wynwood', eyebrow: 'Encuentros y sabores', description: 'Restaurantes, eventos y un ambiente para compartir.', image: '/activity-plaza.png', icon: '✦', action: 'Explorar la plaza' },
 ];
 
 function RestaurantCard({ restaurant }) {
   const [menuUrl, setMenuUrl] = useState(restaurant.menuPath);
+  useEffect(() => setMenuUrl(`${window.location.origin}${restaurant.menuPath}`), [restaurant.menuPath]);
 
-useEffect(() => {
-    setMenuUrl(`${window.location.origin}${restaurant.menuPath}`);
-  }, [restaurant.menuPath]);
-
-  return (
-    <article className="flex min-h-60 flex-col justify-between rounded-3xl border border-white/10 bg-slate-900 p-5 shadow-lg">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${restaurant.accent} text-lg font-black text-white`}>⌁</span>
-          <h3 className="mt-3 text-xl font-black text-white">{restaurant.name}</h3>
-          {restaurant.offer && <p className="mt-2 inline-flex rounded-full bg-amber-300 px-3 py-1 text-xs font-black text-slate-950">{restaurant.offer}</p>}
-          <p className="mt-2 text-sm text-cyan-200">{restaurant.cuisine}</p>
-          <p className="mt-3 text-sm text-slate-400">{restaurant.location}</p>
-        </div>
-        <div className="shrink-0 rounded-xl bg-white p-2">
-          <QRCodeSVG value={menuUrl} size={72} level="M" aria-label={`Código QR para el menú de ${restaurant.name}`} />
-        </div>
+  return <article className="overflow-hidden rounded-2xl border border-white/10 bg-white shadow-lg">
+    <img src="/activity-plaza.png" alt="Ambiente de Plaza Wynwood" className="h-28 w-full object-cover" />
+    <div className="p-5">
+      <h3 className="text-xl font-black text-slate-900">{restaurant.name}</h3>
+      {restaurant.offer && <p className="mt-2 inline-flex rounded-full bg-amber-200 px-3 py-1 text-xs font-black text-amber-950">{restaurant.offer}</p>}
+      <p className="mt-2 text-sm font-bold text-fuchsia-700">{restaurant.cuisine}</p>
+      <p className="mt-2 text-sm text-slate-500">{restaurant.location}</p>
+      <div className="mt-5 flex items-end justify-between gap-3">
+        <a href={restaurant.menuPath} className="rounded-xl bg-[#160721] px-4 py-3 text-sm font-black text-white transition hover:bg-fuchsia-600">Ver menú →</a>
+        <div className="rounded-lg border border-slate-200 p-1.5"><QRCodeSVG value={menuUrl} size={58} level="M" /></div>
       </div>
-      <a href={restaurant.menuPath} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl border border-cyan-300/50 px-4 text-sm font-bold text-cyan-200 transition hover:bg-cyan-300 hover:text-slate-950">
-        Ver menú <span className="ml-2" aria-hidden="true">→</span>
-      </a>
-    </article>
-  );
+    </div>
+  </article>;
 }
 
-function CategoryContent({ category }) {
-  if (category === 'Comida') {
-    return (
-      <div className="grid gap-4 lg:grid-cols-3">
-        {restaurants.map((restaurant) => <RestaurantCard key={restaurant.slug} restaurant={{ ...restaurant, menuPath: `/menu/${restaurant.slug}` }} />)}
-      </div>
-    );
-  }
-
-  const entries = category === 'Eventos' ? events : stores;
-  return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {entries.map((entry) => (
-        <article key={entry.name} className="rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-lg">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/15 text-xl font-black text-cyan-200">{entry.icon}</span>
-          <h3 className="mt-5 text-xl font-black text-white">{entry.name}</h3>
-          {entry.offer && <p className="mt-3 inline-flex rounded-full bg-amber-300 px-3 py-1 text-xs font-black text-slate-950">{entry.offer}</p>}
-          <p className="mt-2 text-sm font-semibold text-cyan-200">{entry.date || entry.category}</p>
-          <p className="mt-2 text-sm leading-6 text-slate-400">{entry.detail || entry.location}</p>
-          <p className="mt-4 text-xs font-medium tracking-wide text-slate-500 uppercase">{entry.location}</p>
-        </article>
-      ))}
+function InfoCard({ item, kind }) {
+  const image = kind === 'Eventos' ? '/activity-salta.png' : '/kiosk-mall-hero.png';
+  return <article className="overflow-hidden rounded-2xl bg-white shadow-lg">
+    <img src={image} alt="Wynwood Park" className="h-28 w-full object-cover" />
+    <div className="p-5">
+      <h3 className="text-xl font-black text-slate-900">{item.name}</h3>
+      {item.offer && <p className="mt-2 inline-flex rounded-full bg-amber-200 px-3 py-1 text-xs font-black text-amber-950">{item.offer}</p>}
+      <p className="mt-3 text-sm font-bold text-fuchsia-700">{item.date || item.category}</p>
+      <p className="mt-2 text-sm leading-6 text-slate-600">{item.detail || item.location}</p>
+      <p className="mt-4 text-xs font-bold tracking-wide text-slate-400 uppercase">{item.location}</p>
     </div>
-  );
+  </article>;
 }
 
 export default function KioskCarousel() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [activeCategory, setActiveCategory] = useState(null);
+  const [section, setSection] = useState('Inicio');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const offers = [...restaurants.filter((item) => item.offer).map((item) => ({ ...item, type: 'Comida' })), ...stores.filter((item) => item.offer).map((item) => ({ ...item, type: 'Tiendas' })), ...events.filter((item) => item.offer).map((item) => ({ ...item, type: 'Eventos' }))];
+  const open = (key) => { setSection(key); setSearchOpen(false); };
+  const heading = section === 'Comida' ? 'Plaza Wynwood' : section;
 
-  useEffect(() => {
-    const timer = window.setInterval(() => setActiveSlide((current) => (current + 1) % slides.length), 6500);
-    return () => window.clearInterval(timer);
-  }, []);
+  return <section aria-label="Kiosco virtual de Wynwood Park">
+    <nav className="sticky top-0 z-20 flex min-h-19 overflow-x-auto bg-[#160721] px-3 text-white shadow-lg sm:justify-center">
+      {navItems.map((item) => <button key={item.key} type="button" onClick={() => open(item.key)} className={`min-w-21 border-x border-white/10 px-3 py-2 text-center transition hover:bg-white/10 ${section === item.key ? 'bg-fuchsia-600' : ''}`}>
+        <span className="mx-auto flex h-7 items-center justify-center text-xl font-black">{item.icon}</span><span className="mt-1 block text-[10px] font-bold tracking-wide uppercase">{item.label}</span>
+      </button>)}
+      <button type="button" onClick={() => setSearchOpen((value) => !value)} className="min-w-21 border-x border-white/10 px-3 py-2 text-center transition hover:bg-white/10"><span className="text-xl">⌕</span><span className="mt-1 block text-[10px] font-bold tracking-wide uppercase">Buscar</span></button>
+    </nav>
 
-  const showPrevious = () => setActiveSlide((current) => (current - 1 + slides.length) % slides.length);
-  const showNext = () => setActiveSlide((current) => (current + 1) % slides.length);
-  const selectCategory = (category) => {
-    setActiveCategory(category);
-    window.setTimeout(() => document.getElementById('category-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
-  };
-  const slide = slides[activeSlide];
+    {searchOpen && <div className="bg-white px-6 py-4"><input autoFocus type="search" placeholder="Busca una actividad, tienda o restaurante" className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:ring-2 focus:ring-fuchsia-500" /></div>}
 
-  return (
-    <section className="space-y-8" aria-label="Información destacada del centro comercial">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {categories.map((category) => {
-          const isActive = activeCategory === category.name;
-          return <button key={category.name} type="button" onClick={() => selectCategory(category.name)} className={`group min-h-36 rounded-3xl bg-gradient-to-br ${category.tone} p-5 text-left shadow-lg transition duration-200 hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-white/70 ${isActive ? 'ring-4 ring-white/80' : ''}`} aria-pressed={isActive}>
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 text-2xl font-black text-white">{category.icon}</span>
-            <span className="mt-4 block text-lg font-black text-white">{category.name}</span>
-            <span className="mt-1 block text-xs font-medium leading-4 text-white/80">{category.description}</span>
-          </button>;
-        })}
-      </div>
-
-      <article className={`relative min-h-105 overflow-hidden rounded-[2rem] bg-gradient-to-br ${slide.accent} p-7 shadow-2xl sm:p-10`} aria-live="polite">
-        <div className="absolute -right-8 -top-16 text-[16rem] font-black leading-none text-white/10">{slide.art}</div>
-        <div className="relative flex min-h-80 max-w-xl flex-col items-start justify-end">
-          <p className="text-sm font-bold tracking-[0.2em] text-white/80 uppercase">{slide.category}</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight text-white sm:text-6xl">{slide.title}</h2>
-          <p className="mt-4 max-w-md text-base leading-7 text-white/90 sm:text-lg">{slide.description}</p>
-          <button type="button" onClick={() => selectCategory(slide.target)} className="mt-7 mb-16 min-h-14 rounded-2xl bg-white px-6 text-base font-black text-slate-900 shadow-md transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-slate-900/30">
-            {slide.action} <span aria-hidden="true">→</span>
-          </button>
+    {section === 'Inicio' ? <>
+      <section className="relative min-h-105 overflow-hidden sm:min-h-135">
+        <img src="/activity-plaza.png" alt="Plaza Wynwood de noche" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#160721]/95 via-[#160721]/45 to-transparent" />
+        <div className="relative flex min-h-105 max-w-xl flex-col justify-end px-7 py-10 text-white sm:min-h-135 sm:px-12 sm:py-14">
+          <p className="text-sm font-black tracking-[0.25em] text-fuchsia-300 uppercase">Bienvenido a</p>
+          <h1 className="mt-3 text-5xl font-black tracking-tight sm:text-7xl">WYNWOOD<br />PARK</h1>
+          <p className="mt-5 max-w-sm text-lg leading-7 text-white/85">Velocidad, saltos, sabores y experiencias para compartir.</p>
         </div>
-        <div className="absolute inset-x-7 bottom-7 flex items-center justify-between sm:inset-x-10 sm:bottom-10">
-          <div className="flex gap-2" aria-label="Seleccionar diapositiva">
-            {slides.map((item, index) => <button key={item.title} type="button" onClick={() => setActiveSlide(index)} className={`h-3 rounded-full transition ${index === activeSlide ? 'w-8 bg-white' : 'w-3 bg-white/45 hover:bg-white/75'}`} aria-label={`Mostrar: ${item.title}`} aria-current={index === activeSlide ? 'true' : undefined} />)}
-          </div>
-          <div className="flex gap-2">
-            <button type="button" onClick={showPrevious} className="flex h-12 w-12 items-center justify-center rounded-full bg-black/20 text-2xl text-white transition hover:bg-black/35 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Diapositiva anterior">‹</button>
-            <button type="button" onClick={showNext} className="flex h-12 w-12 items-center justify-center rounded-full bg-black/20 text-2xl text-white transition hover:bg-black/35 focus:outline-none focus:ring-2 focus:ring-white" aria-label="Diapositiva siguiente">›</button>
-          </div>
+      </section>
+      <section className="bg-[#f8f3fa] px-6 py-9 sm:px-10 sm:py-12">
+        <p className="text-sm font-black tracking-[0.2em] text-fuchsia-700 uppercase">Descubre Wynwood</p>
+        <h2 className="mt-1 text-3xl font-black text-[#160721]">¿Qué deseas vivir hoy?</h2>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2">
+          {featureTiles.map((tile) => <button key={tile.key} type="button" onClick={() => open(tile.key)} className="group relative min-h-55 overflow-hidden rounded-2xl text-left shadow-lg transition hover:-translate-y-1">
+            <img src={tile.image} alt={tile.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#160721]/90 to-transparent" />
+            <div className="absolute inset-x-6 bottom-5 text-white"><span className="text-2xl font-black">{tile.title}</span><span className="mt-1 block text-sm text-white/85">{tile.subtitle}</span></div>
+          </button>)}
         </div>
-      </article>
-
-      {activeCategory && (
-        <section id="category-content" className="scroll-mt-6 rounded-[2rem] border border-white/10 bg-slate-950/50 p-6 sm:p-8" aria-live="polite">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-sm font-bold tracking-[0.18em] text-cyan-300 uppercase">Explora</p>
-              <h2 className="mt-1 text-3xl font-black text-white">{activeCategory}</h2>
-            </div>
-            {activeCategory === 'Comida' && <p className="max-w-sm text-sm text-slate-400">Escanea el QR de un restaurante para abrir su menú en tu teléfono.</p>}
-          </div>
-          <CategoryContent category={activeCategory} />
-        </section>
-      )}
-    </section>
-  );
+      </section>
+    </> : <section className="bg-[#f8f3fa] px-6 py-9 sm:px-10 sm:py-12">
+      <button type="button" onClick={() => open('Inicio')} className="mb-5 text-sm font-bold text-fuchsia-700">← Volver al inicio</button>
+      <div className="mb-8 border-b border-fuchsia-200 pb-5"><p className="text-sm font-black tracking-[0.2em] text-fuchsia-700 uppercase">Wynwood Park</p><h1 className="mt-1 text-4xl font-black text-[#160721]">{heading}</h1>{section === 'Comida' && <p className="mt-2 text-slate-600">Escanea el QR para ver el menú.</p>}</div>
+      {section === 'Actividades' && <div className="grid gap-5 md:grid-cols-3">{activities.map((activity) => <article key={activity.title} className="group relative min-h-110 overflow-hidden rounded-3xl shadow-xl"><img src={activity.image} alt={activity.title} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-[#160721] via-[#160721]/40 to-transparent" /><div className="absolute inset-x-6 bottom-6 text-white"><span className="text-2xl">{activity.icon}</span><p className="mt-3 text-xs font-black tracking-[0.16em] text-fuchsia-300 uppercase">{activity.eyebrow}</p><h2 className="mt-1 text-3xl font-black">{activity.title}</h2><p className="mt-2 text-sm leading-6 text-white/85">{activity.description}</p><button type="button" className="mt-5 rounded-xl bg-fuchsia-600 px-4 py-3 text-sm font-black">{activity.action} →</button></div></article>)}</div>}
+      {section === 'Comida' && <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{restaurants.map((restaurant) => <RestaurantCard key={restaurant.slug} restaurant={{ ...restaurant, menuPath: `/menu/${restaurant.slug}` }} />)}</div>}
+      {section === 'Tiendas' && <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{stores.map((item) => <InfoCard key={item.name} item={item} kind="Tiendas" />)}</div>}
+      {section === 'Eventos' && <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{events.map((item) => <InfoCard key={item.name} item={item} kind="Eventos" />)}</div>}
+      {section === 'Ofertas' && <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{offers.map((item) => item.type === 'Comida' ? <RestaurantCard key={item.slug} restaurant={{ ...item, menuPath: `/menu/${item.slug}` }} /> : <InfoCard key={`${item.type}-${item.name}`} item={item} kind={item.type} />)}</div>}
+    </section>}
+  </section>;
 }
-
-
-
-
-
