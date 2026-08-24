@@ -1,0 +1,33 @@
+﻿---
+import '../../styles/global.css';
+import { restaurants } from '../../data/kioskData';
+
+export function getStaticPaths() {
+  return restaurants.map((restaurant) => ({ params: { restaurant: restaurant.slug }, props: { restaurant } }));
+}
+
+const { restaurant } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menú | {restaurant.name} · Plaza Central</title>
+  </head>
+  <body class="min-h-screen bg-slate-950 px-5 py-10 text-white">
+    <main class="mx-auto max-w-xl">
+      <a href="/" class="text-sm font-bold text-cyan-300 hover:text-cyan-100">← Volver a Plaza Central</a>
+      <section class="mt-8 rounded-[2rem] border border-white/10 bg-slate-900 p-7 shadow-2xl sm:p-10">
+        <span class={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${restaurant.accent} text-2xl font-black text-white`}>⌁</span>
+        <p class="mt-6 text-sm font-bold tracking-[0.18em] text-cyan-300 uppercase">{restaurant.cuisine}</p>
+        <h1 class="mt-2 text-4xl font-black">{restaurant.name}</h1>
+        <p class="mt-3 text-slate-400">{restaurant.location}</p>
+        <h2 class="mt-10 text-lg font-bold text-white">Menú destacado</h2>
+        <ul class="mt-4 divide-y divide-white/10 rounded-2xl border border-white/10 px-5">
+          {restaurant.menu.map((item) => <li class="py-4 text-slate-200">{item}</li>)}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
