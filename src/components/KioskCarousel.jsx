@@ -65,11 +65,11 @@ export default function KioskCarousel() {
   const heading = section === 'Comida' ? 'Plaza Wynwood' : section;
 
   return <section aria-label="Kiosco virtual de Wynwood Park">
-    <nav className="sticky top-0 z-20 flex min-h-19 overflow-x-auto bg-[#160721] px-3 text-white shadow-lg sm:justify-center">
-      {navItems.map((item) => <button key={item.key} type="button" onClick={() => open(item.key)} className={`min-w-21 border-x border-white/10 px-3 py-2 text-center transition hover:bg-white/10 ${section === item.key ? 'bg-fuchsia-600' : ''}`}>
-        <span className="mx-auto flex h-7 items-center justify-center text-xl font-black">{item.icon}</span><span className="mt-1 block text-[10px] font-bold tracking-wide uppercase">{item.label}</span>
+    <nav className="sticky top-0 z-20 flex min-h-14 bg-[#160721] text-white shadow-lg sm:min-h-19 sm:justify-center">
+      {navItems.map((item) => <button key={item.key} type="button" onClick={() => open(item.key)} className={`min-w-0 flex-1 border-r border-white/10 px-1 py-1 text-center transition hover:bg-white/10 sm:min-w-21 sm:flex-none sm:px-3 sm:py-2 ${section === item.key ? 'bg-fuchsia-600' : ''}`}>
+        <span className="mx-auto flex h-5 items-center justify-center text-base font-black sm:h-7 sm:text-xl">{item.icon}</span><span className="mt-0.5 block truncate text-[8px] font-bold tracking-tight uppercase sm:mt-1 sm:text-[10px] sm:tracking-wide">{item.label}</span>
       </button>)}
-      <button type="button" onClick={() => setSearchOpen((value) => !value)} className="min-w-21 border-x border-white/10 px-3 py-2 text-center transition hover:bg-white/10"><span className="text-xl">⌕</span><span className="mt-1 block text-[10px] font-bold tracking-wide uppercase">Buscar</span></button>
+      <button type="button" onClick={() => setSearchOpen((value) => !value)} className="min-w-0 flex-1 border-r border-white/10 px-1 py-1 text-center transition hover:bg-white/10 sm:min-w-21 sm:flex-none sm:px-3 sm:py-2"><span className="text-base sm:text-xl">⌕</span><span className="mt-0.5 block truncate text-[8px] font-bold tracking-tight uppercase sm:mt-1 sm:text-[10px] sm:tracking-wide">Buscar</span></button>
     </nav>
 
     {searchOpen && <div className="bg-white px-6 py-4"><input autoFocus type="search" placeholder="Busca una actividad, tienda o restaurante" className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none focus:ring-2 focus:ring-fuchsia-500" /></div>}
@@ -106,3 +106,5 @@ export default function KioskCarousel() {
     </section>}
   </section>;
 }
+
+
