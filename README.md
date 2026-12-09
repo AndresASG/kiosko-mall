@@ -1,5 +1,5 @@
-# Astro Starter Kit: Basics
-
+# Astro Starter Kit: Basics.
+kmkm
 ```sh
 npm create astro@latest -- --template basics
 ```
